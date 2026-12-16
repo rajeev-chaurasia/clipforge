@@ -100,7 +100,7 @@ Decisions match the label on 73.5% of held-out clips. Brackets are 95% Wilson in
 |---|---|
 | Kept | 14,034 clips, 26.53 hours; 4,222 duplicates and 452 low-information clips dropped |
 | Splits | test 2.66 h, train 21.22 h, val 2.65 h |
-| Split leakage | **0 films** in more than one split (170 with a random clip-level split); 8,838 look-alike pairs (CLIP cosine of 0.90 or more) across splits (19,335 with a random split) |
+| Split leakage | **0 films** in more than one split (170 with a random clip-level split); 8,838 look-alike pairs (CLIP cosine of 0.90 or more) across splits (19,336 with a random split) |
 | Labels | 300 clips (100 dev, 200 held out), labeled by a model from contact sheets |
 
 Rendered by `uv run python -m script.readme_numbers` from `evidence/*/summary.json`; CI fails if these tables and the evidence disagree.

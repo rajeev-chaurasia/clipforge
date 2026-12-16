@@ -202,7 +202,8 @@ def manifest(d: Path) -> dict[str, Any]:
     hours: Counter[str] = Counter()
     for r in kept:
         hours[r["split"]] += r["duration_s"] / 3600
-    emb = np.array([r["embedding"] for r in kept], np.float32)
+    # Float64, so the count at the threshold is the same on every platform's BLAS.
+    emb = np.array([r["embedding"] for r in kept], np.float64)
     pairs = []
     for a in range(0, len(kept), 2048):
         s = emb[a : a + 2048] @ emb.T

@@ -7,9 +7,9 @@
       "low_information": 452
     },
     "kept_hours": 26.53,
-    "near_duplicate_pairs_kept": 57850,
+    "near_duplicate_pairs_kept": 57851,
     "random_control": {
-      "duplicate_pairs_across_splits": 19335,
+      "duplicate_pairs_across_splits": 19336,
       "films_in_several_splits": 170
     },
     "reasons": {
