@@ -143,6 +143,20 @@ def featurize(run: Path, batch: int) -> dict[str, Any]:
     return speed
 
 
+def bench(run: Path, n: int) -> list[dict[str, Any]]:
+    """Embedding speed on the same frames at several batch sizes, and on the CPU."""
+    import torch
+
+    paths = [run / "frames" / s["file"] for s in read_jsonl(run / "samples.jsonl")[:n]]
+    gpu = features.Embedder()
+    rows = [features.embed(paths[:256], 64, gpu)[1]]  # warm-up, not reported
+    rows = [features.embed(paths, b, gpu)[1] for b in (1, 16, 64, 256)]
+    cpu = features.Embedder(torch.device("cpu"))
+    rows.append(features.embed(paths[: n // 4], 64, cpu)[1])
+    (run / "embed-bench.json").write_text(json.dumps(rows, indent=1))
+    return rows
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -152,6 +166,9 @@ def main(argv: list[str] | None = None) -> int:
     i.add_argument("--workers", type=int, default=os.cpu_count() or 1)
     i.add_argument("--limit", type=int, default=0)
     i.add_argument("--ids", default="")
+    b = sub.add_parser("bench")
+    b.add_argument("run", type=Path)
+    b.add_argument("--frames", type=int, default=4096)
     f = sub.add_parser("features")
     f.add_argument("run", type=Path)
     f.add_argument("--batch", type=int, default=256)
@@ -163,6 +180,8 @@ def main(argv: list[str] | None = None) -> int:
             ids = [x for x in ids if x in a.ids.split(",")]
         ids = ids[: a.limit or None]
         print(json.dumps(ingest(a.media, a.run, ids, a.workers)))
+    elif a.cmd == "bench":
+        print(json.dumps(bench(a.run, a.frames)))
     else:
         print(json.dumps(featurize(a.run, a.batch)))
     return 0
