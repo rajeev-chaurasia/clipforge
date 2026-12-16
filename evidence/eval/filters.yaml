@@ -1,0 +1,17 @@
+# Written by `python -m clipforge.evaluate tune` from the 100 dev labels only;
+# the 200 held-out labels never informed these thresholds.
+duplicates:
+  signals:
+  - phash
+  - clip
+  phash_max_distance: 4
+  clip_min_cosine: 0.96
+low_information:
+  rules:
+  - blank
+  - blurry
+  - static_silent
+  blank_min_fraction: 0.3
+  blurry_max_sharpness: 50.0
+  static_max_motion: 0.2
+  silent_min_ratio: 0.9

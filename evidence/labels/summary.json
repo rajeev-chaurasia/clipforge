@@ -1,0 +1,20 @@
+{
+  "labels": {
+    "by": {
+      "labeling model": 300
+    },
+    "clips": 300,
+    "first_pass_changed": 0,
+    "first_pass_labels": 300,
+    "labels": {
+      "duplicate": 116,
+      "keep": 170,
+      "low_information": 14
+    },
+    "sets": {
+      "dev": 100,
+      "test": 200
+    }
+  },
+  "phase": "labels"
+}

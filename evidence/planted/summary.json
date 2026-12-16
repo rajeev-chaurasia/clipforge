@@ -1,0 +1,40 @@
+{
+  "phase": "planted",
+  "planted": {
+    "both": {
+      "by_transform": {
+        "box": 47,
+        "brightness": 100,
+        "crop": 83,
+        "reencode": 96,
+        "trim": 100
+      },
+      "found": 426,
+      "recall": 0.852
+    },
+    "clip": {
+      "by_transform": {
+        "box": 46,
+        "brightness": 99,
+        "crop": 83,
+        "reencode": 1,
+        "trim": 97
+      },
+      "found": 326,
+      "recall": 0.652
+    },
+    "copies": 500,
+    "nearest_is_original": 415,
+    "phash": {
+      "by_transform": {
+        "box": 4,
+        "brightness": 100,
+        "crop": 0,
+        "reencode": 96,
+        "trim": 96
+      },
+      "found": 296,
+      "recall": 0.592
+    }
+  }
+}

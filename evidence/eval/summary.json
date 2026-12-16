@@ -1,0 +1,134 @@
+{
+  "eval": {
+    "dev": {
+      "clips": 100,
+      "decision_accuracy": 0.93,
+      "duplicates": {
+        "f1": 0.9296,
+        "fn": 3,
+        "fp": 2,
+        "n": 99,
+        "precision": 0.9429,
+        "precision_ci": [
+          0.8139,
+          0.9842
+        ],
+        "recall": 0.9167,
+        "recall_ci": [
+          0.7817,
+          0.9713
+        ],
+        "tp": 33
+      },
+      "low_information": {
+        "f1": 0.5,
+        "fn": 0,
+        "fp": 2,
+        "n": 100,
+        "precision": 0.3333,
+        "precision_ci": [
+          0.0615,
+          0.7923
+        ],
+        "recall": 1.0,
+        "recall_ci": [
+          0.2065,
+          1.0
+        ],
+        "tp": 1
+      }
+    },
+    "test": {
+      "clips": 200,
+      "decision_accuracy": 0.735,
+      "duplicates": {
+        "f1": 0.7222,
+        "fn": 28,
+        "fp": 12,
+        "n": 187,
+        "precision": 0.8125,
+        "precision_ci": [
+          0.7003,
+          0.8894
+        ],
+        "recall": 0.65,
+        "recall_ci": [
+          0.5408,
+          0.7455
+        ],
+        "tp": 52
+      },
+      "low_information": {
+        "f1": 0.1333,
+        "fn": 12,
+        "fp": 1,
+        "n": 200,
+        "precision": 0.5,
+        "precision_ci": [
+          0.0945,
+          0.9055
+        ],
+        "recall": 0.0769,
+        "recall_ci": [
+          0.0137,
+          0.3331
+        ],
+        "tp": 1
+      }
+    },
+    "test_by_signal": {
+      "clip": {
+        "f1": 0.7092,
+        "fn": 30,
+        "fp": 11,
+        "n": 187,
+        "precision": 0.8197,
+        "precision_ci": [
+          0.7053,
+          0.8962
+        ],
+        "recall": 0.625,
+        "recall_ci": [
+          0.5155,
+          0.7231
+        ],
+        "tp": 50
+      },
+      "phash": {
+        "f1": 0.7087,
+        "fn": 35,
+        "fp": 2,
+        "n": 187,
+        "precision": 0.9574,
+        "precision_ci": [
+          0.8575,
+          0.9883
+        ],
+        "recall": 0.5625,
+        "recall_ci": [
+          0.4534,
+          0.6659
+        ],
+        "tp": 45
+      },
+      "phash+clip": {
+        "f1": 0.7222,
+        "fn": 28,
+        "fp": 12,
+        "n": 187,
+        "precision": 0.8125,
+        "precision_ci": [
+          0.7003,
+          0.8894
+        ],
+        "recall": 0.65,
+        "recall_ci": [
+          0.5408,
+          0.7455
+        ],
+        "tp": 52
+      }
+    }
+  },
+  "phase": "eval"
+}

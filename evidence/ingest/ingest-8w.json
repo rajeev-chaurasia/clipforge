@@ -1,0 +1,13 @@
+{
+ "sources": 171,
+ "failed": [],
+ "workers": 8,
+ "wall_s": 2759.6,
+ "video_hours": 40.119,
+ "stage_s": {
+  "probe": 30.6,
+  "scenes": 14072.4,
+  "sample": 6930.6,
+  "audio": 714.2
+ }
+}

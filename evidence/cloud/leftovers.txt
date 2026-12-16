@@ -1,0 +1,6 @@
+none: clipforge instances
+none: clipforge disks
+none: clipforge snapshots
+none: clipforge addresses
+none: clipforge buckets
+project clean

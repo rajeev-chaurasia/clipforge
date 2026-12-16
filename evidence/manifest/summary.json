@@ -1,0 +1,31 @@
+{
+  "manifest": {
+    "candidates": 18708,
+    "decisions": {
+      "duplicate": 4222,
+      "keep": 14034,
+      "low_information": 452
+    },
+    "kept_hours": 26.53,
+    "near_duplicate_pairs_kept": 57850,
+    "random_control": {
+      "duplicate_pairs_across_splits": 19335,
+      "films_in_several_splits": 170
+    },
+    "reasons": {
+      "blank": 258,
+      "blurry": 176,
+      "static_silent": 142
+    },
+    "source_aware": {
+      "duplicate_pairs_across_splits": 8838,
+      "films_in_several_splits": 0
+    },
+    "split_hours": {
+      "test": 2.66,
+      "train": 21.22,
+      "val": 2.65
+    }
+  },
+  "phase": "manifest"
+}

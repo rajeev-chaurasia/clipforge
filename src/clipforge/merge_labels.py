@@ -26,19 +26,27 @@ def main(argv: list[str]) -> int:
             cid = a["clip_id"]
             same = sorted(letters[cid][x] for x in a["same_footage"] if x in letters[cid])
             low = bool(a["low_information"])
-            pre.append({"clip_id": cid, "set": sets[cid], "by": BY,
-                        "label": "low_information" if low else ("duplicate" if same else "keep"),
-                        "low_reason": a["low_reason"] if low else None,
-                        "same_footage": [] if low else same})
+            pre.append(
+                {
+                    "clip_id": cid,
+                    "set": sets[cid],
+                    "by": BY,
+                    "label": "low_information" if low else ("duplicate" if same else "keep"),
+                    "low_reason": a["low_reason"] if low else None,
+                    "same_footage": [] if low else same,
+                }
+            )
     if sorted(p["clip_id"] for p in pre) != sorted(sets):
         raise ValueError("the answers do not cover every sampled clip exactly once")
     pre.sort(key=lambda r: r["clip_id"])
     write_jsonl(LABELS / "prelabels.jsonl", pre)
     final = LABELS / "labels.jsonl"
-    reviewed = {r["clip_id"]: r for r in read_jsonl(final) if r["by"] == "reviewer"} \
-        if final.exists() else {}
-    write_jsonl(final, [reviewed.get(p["clip_id"], {**p, "changed_suggestion": None})
-                        for p in pre])
+    reviewed = (
+        {r["clip_id"]: r for r in read_jsonl(final) if r["by"] == "reviewer"}
+        if final.exists()
+        else {}
+    )
+    write_jsonl(final, [reviewed.get(p["clip_id"], {**p, "changed_suggestion": None}) for p in pre])
     print(json.dumps({"labels": len(pre), "reviewed_by_hand": len(reviewed)}))
     return 0
 

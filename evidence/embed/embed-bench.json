@@ -1,0 +1,42 @@
+[
+ {
+  "frames": 4096,
+  "batch": 1,
+  "device": "cuda",
+  "seconds": 31.48,
+  "model_seconds": 29.4,
+  "frames_per_s": 130.1
+ },
+ {
+  "frames": 4096,
+  "batch": 16,
+  "device": "cuda",
+  "seconds": 5.27,
+  "model_seconds": 3.47,
+  "frames_per_s": 776.5
+ },
+ {
+  "frames": 4096,
+  "batch": 64,
+  "device": "cuda",
+  "seconds": 4.75,
+  "model_seconds": 2.98,
+  "frames_per_s": 861.9
+ },
+ {
+  "frames": 4096,
+  "batch": 256,
+  "device": "cuda",
+  "seconds": 4.9,
+  "model_seconds": 3.08,
+  "frames_per_s": 835.7
+ },
+ {
+  "frames": 1024,
+  "batch": 64,
+  "device": "cpu",
+  "seconds": 28.49,
+  "model_seconds": 28.07,
+  "frames_per_s": 35.9
+ }
+]

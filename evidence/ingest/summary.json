@@ -1,0 +1,27 @@
+{
+  "ingest": {
+    "frames": {
+      "inside_the_requested_frame": 56124,
+      "max_offset_ms": 33.4,
+      "sampled": 56124
+    },
+    "full_run": {
+      "times_realtime": 52.3,
+      "video_hours": 40.119,
+      "wall_minutes": 46.0,
+      "workers": 8
+    },
+    "machine": {
+      "gpu": "NVIDIA L4",
+      "python": "3.15.3",
+      "torch": "2.14.1+cu130"
+    },
+    "scaling": {
+      "eight_workers_s": 113.0,
+      "films": 8,
+      "one_worker_s": 253.0,
+      "speedup": 2.24
+    }
+  },
+  "phase": "ingest"
+}

@@ -1,0 +1,9 @@
+{
+  "corpus": {
+    "films": 171,
+    "gigabytes": 15.03,
+    "hours": 40.12,
+    "public_domain": 171
+  },
+  "phase": "corpus"
+}

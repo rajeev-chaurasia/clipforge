@@ -64,7 +64,7 @@ def table() -> str:
         names = {
             "phash": "Perceptual hash only",
             "clip": "CLIP only",
-            "phash+clip": "Hash or CLIP (each tuned alone)",
+            "phash+clip": "Hash or CLIP, tuned together",
         }
         for k, v in s["eval"]["test_by_signal"].items():
             out.append(
@@ -97,12 +97,12 @@ def table() -> str:
             f" {m['decisions'].get('duplicate', 0):,} duplicates and"
             f" {m['decisions'].get('low_information', 0):,} low-information clips dropped |",
             "| Splits | " + ", ".join(f"{k} {v} h" for k, v in m["split_hours"].items()) + " |",
-            f"| Split leakage | **{a['films_in_several_splits']} films and"
-            f" {a['duplicate_pairs_across_splits']} near-duplicate pairs** across splits; a random"
-            f" clip-level split: {r['films_in_several_splits']} films and"
-            f" {r['duplicate_pairs_across_splits']} pairs |",
+            f"| Split leakage | **{a['films_in_several_splits']} films** in more than one split"
+            f" ({r['films_in_several_splits']} with a random clip-level split);"
+            f" {a['duplicate_pairs_across_splits']:,} look-alike pairs (CLIP cosine of 0.90 or"
+            f" more) across splits ({r['duplicate_pairs_across_splits']:,} with a random split) |",
             f"| Labels | {lb['clips']} clips ({lb['sets'].get('dev', 0)} dev,"
-            f" {lb['sets'].get('test', 0)} held out) |",
+            f" {lb['sets'].get('test', 0)} held out), labeled by a model from contact sheets |",
         ]
     out += [
         "",

@@ -1,0 +1,20 @@
+{
+  "embed": {
+    "by_batch": {
+      "cpu-64": 35.9,
+      "cuda-1": 130.1,
+      "cuda-16": 776.5,
+      "cuda-256": 835.7,
+      "cuda-64": 861.9
+    },
+    "full_run": {
+      "batch": 256,
+      "device": "cuda",
+      "frames": 56124,
+      "frames_per_s": 831.1,
+      "model_seconds": 42.54,
+      "seconds": 67.53
+    }
+  },
+  "phase": "embed"
+}

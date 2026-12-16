@@ -95,7 +95,8 @@ def ingest(d: Path) -> dict[str, Any]:
         frame = p["fps_den"] / p["fps_num"]
         e = s["want_s"] - s["got_s"]
         errs.append(abs(e))
-        within += -1e-6 <= e < frame + 1e-6
+        # Times are stored to 0.1 ms, so a boundary is checked to that precision.
+        within += -1e-4 <= e < frame + 1e-4
     return {
         "full_run": {
             "workers": full["workers"],
@@ -223,6 +224,14 @@ def manifest(d: Path) -> dict[str, Any]:
     }
 
 
+def cloud(d: Path) -> dict[str, Any]:
+    text = (d / "leftovers.txt").read_text().splitlines()
+    left = [x for x in text if x.startswith("LEFT:")]
+    if (text[-1] == "project clean") == bool(left):
+        raise ValueError("leftovers.txt contradicts itself")
+    return {"checks": sum(x.startswith(("none:", "LEFT:")) for x in text), "left": len(left)}
+
+
 def summarize(d: Path) -> dict[str, Any]:
     phase = d.name
     fn = {
@@ -234,6 +243,7 @@ def summarize(d: Path) -> dict[str, Any]:
         "labels": labels,
         "eval": eval_,
         "manifest": manifest,
+        "cloud": cloud,
     }[phase]
     return {"phase": phase, phase: fn(d)}
 

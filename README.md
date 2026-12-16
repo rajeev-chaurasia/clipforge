@@ -46,8 +46,9 @@ Parquet manifest. A review console shows every decision and collects labels.
 - **Review.** A FastAPI service and a React, TypeScript and Tailwind console in
   `web/` show the dataset, every clip with its frames, preview and duplicate
   group, and a keyboard-driven labeling queue.
-- **Compute.** The full run used one NVIDIA L4 machine on Google Cloud, created
-  with Terraform from `deploy/terraform` and deleted afterwards.
+- **Compute.** The full run used one on-demand NVIDIA L4 machine on Google
+  Cloud, created with Terraform from `deploy/terraform` and deleted afterwards;
+  `evidence/cloud` holds the check that nothing was left behind.
 
 ## Data and scoring
 
@@ -58,8 +59,8 @@ not in the repository; `python -m clipforge.corpus fetch` downloads and checks
 them.
 
 For the filters, 300 candidate clips were drawn at random before any filter
-ran. Each was labeled from a contact sheet of its frames and its nearest
-neighbours, which shows no scores or filter decisions. Thresholds were tuned on 100 of these clips; the
+ran. A separate vision model labeled each one from a contact sheet of its
+frames and its nearest neighbours, which shows no scores or filter decisions. Thresholds were tuned on 100 of these clips; the
 other 200 were scored once. Duplicate detection is scored on clips not labeled
 low-information, since those are dropped first.
 
@@ -71,6 +72,38 @@ candidates.
 ## Results
 
 <!-- results:start -->
+| Pipeline | Result |
+|---|---|
+| Corpus | 171 public-domain films, **40.12 hours**, 15.03 GB |
+| Candidate clips | **18,708** clips from scene cuts, 7.04 s on average |
+| Ingestion | 46.0 minutes for 40.119 hours on 8 workers (52.3x real time); 2.24x faster than one worker on the same 8 films |
+| Frame sampling | 56,124 of 56,124 frames are the one on screen at the requested time |
+| CLIP embeddings on an NVIDIA L4 | 836 frames/s at batch 256, 130 at batch 1, 36 on the CPU |
+
+| On the 200 held-out labeled clips | Precision | Recall | F1 |
+|---|---|---|---|
+| Duplicate detection | 81.2% (70 to 89) | 65.0% (54 to 75) | 72.2% |
+| Low-information detection | 50.0% (9 to 91) | 7.7% (1 to 33) | 13.3% |
+| CLIP only | 82.0% | 62.5% | 70.9% |
+| Perceptual hash only | 95.7% | 56.2% | 70.9% |
+| Hash or CLIP, tuned together | 81.2% | 65.0% | 72.2% |
+
+Decisions match the label on 73.5% of held-out clips. Brackets are 95% Wilson intervals.
+
+| Planted copies found (500) | All | reencode | crop | brightness | trim | box |
+|---|---|---|---|---|---|---|
+| Perceptual hash | 59.2% | 96 | 0 | 100 | 96 | 4 |
+| CLIP | 65.2% | 1 | 83 | 99 | 97 | 46 |
+| **Either** | 85.2% | 96 | 83 | 100 | 100 | 47 |
+
+| Dataset | Result |
+|---|---|
+| Kept | 14,034 clips, 26.53 hours; 4,222 duplicates and 452 low-information clips dropped |
+| Splits | test 2.66 h, train 21.22 h, val 2.65 h |
+| Split leakage | **0 films** in more than one split (170 with a random clip-level split); 8,838 look-alike pairs (CLIP cosine of 0.90 or more) across splits (19,335 with a random split) |
+| Labels | 300 clips (100 dev, 200 held out), labeled by a model from contact sheets |
+
+Rendered by `uv run python -m script.readme_numbers` from `evidence/*/summary.json`; CI fails if these tables and the evidence disagree.
 <!-- results:end -->
 
 ## Running it

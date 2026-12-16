@@ -1,0 +1,8 @@
+{
+ "frames": 56124,
+ "batch": 256,
+ "device": "cuda",
+ "seconds": 67.53,
+ "model_seconds": 42.54,
+ "frames_per_s": 831.1
+}
