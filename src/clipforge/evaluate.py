@@ -32,7 +32,7 @@ from clipforge.pipeline import read_jsonl, write_jsonl
 
 LOW_FEATURES = ("blank_frac", "sharpness", "motion", "silence_ratio")
 PHASH_GRID = list(range(0, 21, 2))
-COSINE_GRID = [round(x, 2) for x in np.arange(0.86, 1.0, 0.01)]
+COSINE_GRID = [round(float(x), 2) for x in np.arange(0.86, 1.0, 0.01)]
 SIGNALS = (("phash",), ("clip",), ("phash", "clip"))
 
 

@@ -1,12 +1,17 @@
-# Thresholds for the curation filters. Tuned on the 100 development labels only;
-# the 200 held-out labels never informed them.
+# Written by `python -m clipforge.evaluate tune` from the 100 dev labels only;
+# the 200 held-out labels never informed these thresholds.
 duplicates:
-  signals: [phash, clip]     # a pair is a duplicate if any listed signal says so
-  phash_max_distance: 10     # smallest Hamming distance over sampled frame pairs, of 64 bits
-  clip_min_cosine: 0.95      # cosine of the clips' mean CLIP embeddings
+  signals:
+  - phash
+  - clip
+  phash_max_distance: 4
+  clip_min_cosine: 0.96
 low_information:
-  rules: [blank, blurry, static_silent]
-  blank_min_fraction: 0.6    # share of analysis frames that are black, white or flat
-  blurry_max_sharpness: 120  # median Laplacian variance at analysis size
-  static_max_motion: 0.08    # mean optical-flow magnitude, pixels per analysis frame
-  silent_min_ratio: 0.9      # share of 50 ms audio windows below -45 dBFS
+  rules:
+  - blank
+  - blurry
+  - static_silent
+  blank_min_fraction: 0.3
+  blurry_max_sharpness: 50.0
+  static_max_motion: 0.2
+  silent_min_ratio: 0.9
