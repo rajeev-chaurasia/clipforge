@@ -7,7 +7,7 @@ the 100 dev labels and scored once on the 200 held-out ones, and the validator
 can recompute every prediction from the committed rows.
 
     uv run python -m clipforge.evaluate tune RUN       (dev labels -> config/filters.yaml)
-    uv run python -m clipforge.evaluate score RUN OUT  (held-out labels and planted copies)
+    uv run python -m clipforge.evaluate score RUN      (rows for evidence/eval, planted, labels)
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ import argparse
 import itertools
 import json
 import math
+import shutil
 import sys
 from pathlib import Path
 from typing import Any
@@ -203,18 +204,26 @@ def found(r: dict[str, Any], cfg: dict[str, Any], signals: tuple[str, ...]) -> b
     )
 
 
-def score(run: Path, out: Path) -> dict[str, Any]:
+def score(run: Path, evidence: Path) -> dict[str, Any]:
+    """Write the measured rows the validator scores: labeled clips, planted copies,
+    the labels themselves and the thresholds in force."""
     cfg = config.load(config.FILTERS)
     rows = labeled(run)
     for r in rows:
         r["predicted"] = predict(r, cfg)
-    out.mkdir(parents=True, exist_ok=True)
-    write_jsonl(out / "labeled.jsonl", rows)
-    write_jsonl(out / "planted.jsonl", planted(run, cfg["duplicates"]))
+    ev, pl, lb = evidence / "eval", evidence / "planted", evidence / "labels"
+    for d in (ev, pl, lb):
+        d.mkdir(parents=True, exist_ok=True)
+    write_jsonl(ev / "labeled.jsonl", rows)
+    write_jsonl(pl / "planted.jsonl", planted(run, cfg["duplicates"]))
+    for d in (ev, pl):
+        shutil.copy(config.FILTERS, d / "filters.yaml")
+    for name in ("sample.jsonl", "prelabels.jsonl", "labels.jsonl"):
+        shutil.copy(LABELS / name, lb / name)
     dev = [r for r in rows if r["set"] == "dev"]
     # Each signal alone, tuned on dev the same way, for the ablation rows.
     alone = {"+".join(s): best_dup(dev, s) for s in SIGNALS}
-    (out / "ablations.json").write_text(json.dumps(alone, indent=1, sort_keys=True))
+    (ev / "ablations.json").write_text(json.dumps(alone, indent=1, sort_keys=True) + "\n")
     return {"labeled": len(rows), "test": sum(r["set"] == "test" for r in rows)}
 
 
@@ -225,9 +234,9 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("run", type=Path)
     s = sub.add_parser("score")
     s.add_argument("run", type=Path)
-    s.add_argument("out", type=Path)
+    s.add_argument("--evidence", type=Path, default=Path("evidence"))
     a = ap.parse_args(argv)
-    print(json.dumps(tune(a.run) if a.cmd == "tune" else score(a.run, a.out), indent=1))
+    print(json.dumps(tune(a.run) if a.cmd == "tune" else score(a.run, a.evidence), indent=1))
     return 0
 
 
