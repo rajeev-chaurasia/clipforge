@@ -36,8 +36,9 @@ Parquet manifest. A review console shows every decision and collects labels.
 - **Filters.** Two clips are duplicates if any pair of their frames is within a
   Hamming distance, or if their embeddings are close enough. Duplicates are
   grouped with union-find and each group keeps its sharpest, most active clip.
-  Clips that are mostly blank, too blurred, or still and silent are dropped with
-  their reason. Every threshold is in `config/filters.yaml`.
+  Clips that are mostly blank, too blurred, or still are dropped with their
+  reason; each rule can be switched off. Every threshold is in
+  `config/filters.yaml`.
 - **Splits and manifest.** Films that share footage are joined, and whole
   films go to train, validation or test by hours, so no film and no group of
   near-duplicates spans two splits. The manifest holds one row per candidate
@@ -64,7 +65,14 @@ frames and its nearest neighbours, which shows no scores or filter decisions. Th
 other 200 were scored once. Duplicate detection is scored on clips not labeled
 low-information, since those are dropped first.
 
-Planted copies give a second check that needs no labels: 500 clips were copied
+Low-information clips are rare, so a second set of 300 new clips checks that
+filter: it over-samples clips whose frame statistics look blank, blurred or
+still, and weights every clip back to the whole candidate set. Its 150
+development clips set the low-information thresholds and its other 150 were
+scored once. The first version of that filter, tuned on the first set, is
+reported beside it.
+
+Planted copies give a third check that needs no labels: 500 clips were copied
 out of their films re-encoded at low quality, cropped, brightened, trimmed or
 partly covered, and the filter has to find each copy's original among all
 candidates.
@@ -83,12 +91,13 @@ candidates.
 | On the 200 held-out labeled clips | Precision | Recall | F1 |
 |---|---|---|---|
 | Duplicate detection | 81.2% (70 to 89) | 65.0% (54 to 75) | 72.2% |
-| Low-information detection | 50.0% (9 to 91) | 7.7% (1 to 33) | 13.3% |
-| CLIP only | 82.0% | 62.5% | 70.9% |
-| Perceptual hash only | 95.7% | 56.2% | 70.9% |
-| Hash or CLIP, tuned together | 81.2% | 65.0% | 72.2% |
+| Duplicates, CLIP only | 82.0% | 62.5% | 70.9% |
+| Duplicates, perceptual hash only | 95.7% | 56.2% | 70.9% |
+| Duplicates, hash or CLIP | 81.2% | 65.0% | 72.2% |
+| Low-information detection, on 150 more held-out clips (15 low-information) | 42.9% | 20.0% | 27.3% |
+| Low-information detection, first version (13 low-information clips) | 50.0% | 7.7% | 13.3% |
 
-Decisions match the label on 73.5% of held-out clips. Brackets are 95% Wilson intervals.
+Brackets are 95% Wilson intervals. The second low-information set over-samples clips whose frame statistics look suspect, and weights each clip back to the full candidate set.
 
 | Planted copies found (500) | All | reencode | crop | brightness | trim | box |
 |---|---|---|---|---|---|---|
@@ -98,9 +107,9 @@ Decisions match the label on 73.5% of held-out clips. Brackets are 95% Wilson in
 
 | Dataset | Result |
 |---|---|
-| Kept | 14,034 clips, 26.53 hours; 4,222 duplicates and 452 low-information clips dropped |
-| Splits | test 2.66 h, train 21.22 h, val 2.65 h |
-| Split leakage | **0 films** in more than one split (170 with a random clip-level split); 8,838 look-alike pairs (CLIP cosine of 0.90 or more) across splits (19,336 with a random split) |
+| Kept | 14,236 clips, 26.91 hours; 4,311 duplicates and 161 low-information clips dropped |
+| Splits | test 2.7 h, train 21.53 h, val 2.68 h |
+| Split leakage | **0 films** in more than one split (169 with a random clip-level split); 10,502 look-alike pairs (CLIP cosine of 0.90 or more) across splits (20,795 with a random split) |
 | Labels | 300 clips (100 dev, 200 held out), labeled by a model from contact sheets |
 
 Rendered by `uv run python -m script.readme_numbers` from `evidence/*/summary.json`; CI fails if these tables and the evidence disagree.

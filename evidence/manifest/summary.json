@@ -2,29 +2,29 @@
   "manifest": {
     "candidates": 18708,
     "decisions": {
-      "duplicate": 4222,
-      "keep": 14034,
-      "low_information": 452
+      "duplicate": 4311,
+      "keep": 14236,
+      "low_information": 161
     },
-    "kept_hours": 26.53,
-    "near_duplicate_pairs_kept": 57851,
+    "kept_hours": 26.91,
+    "near_duplicate_pairs_kept": 59372,
     "random_control": {
-      "duplicate_pairs_across_splits": 19336,
-      "films_in_several_splits": 170
+      "duplicate_pairs_across_splits": 20795,
+      "films_in_several_splits": 169
     },
     "reasons": {
-      "blank": 258,
-      "blurry": 176,
-      "static_silent": 142
+      "blank": 161,
+      "blurry": 3,
+      "still": 4
     },
     "source_aware": {
-      "duplicate_pairs_across_splits": 8838,
+      "duplicate_pairs_across_splits": 10502,
       "films_in_several_splits": 0
     },
     "split_hours": {
-      "test": 2.66,
-      "train": 21.22,
-      "val": 2.65
+      "test": 2.7,
+      "train": 21.53,
+      "val": 2.68
     }
   },
   "phase": "manifest"

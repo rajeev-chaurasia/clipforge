@@ -64,3 +64,20 @@ def test_tuning_finds_the_threshold_that_separates_the_dev_labels() -> None:
     cfg = best_dup(rows, ("clip",))
     assert 0.92 < cfg["clip_min_cosine"] <= 0.96
     assert dup_scores(rows, cfg)["f1"] == 1.0
+
+
+def test_the_still_rule_ignores_sound_and_weights_scale_estimates() -> None:
+    from clipforge.filters import low_information
+    from clipforge.lowinfo import wscores
+
+    cfg = {**LOW, "rules": ["still"], "still_max_motion": 0.05}
+    narrated = row("x", motion=0.01, silence_ratio=0.0)
+    assert low_information(narrated, cfg) == ["still"]
+    assert low_information(narrated, LOW) == []
+    rows = [
+        {**row("low_information", motion=0.01), "weight": 10.0},
+        {**row("ok", motion=0.01), "weight": 1.0},
+        {**row("low_information"), "weight": 30.0},
+    ]
+    s = wscores(rows, cfg)
+    assert s["precision"] == round(10 / 11, 4) and s["recall"] == 0.25

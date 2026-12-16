@@ -1,5 +1,6 @@
-# Written by `python -m clipforge.evaluate tune` from the 100 dev labels only;
-# the 200 held-out labels never informed these thresholds.
+# Written by the evaluation from development labels only: duplicate
+# thresholds from the first label set, low-information thresholds from the
+# second. Neither set's held-out clips informed them.
 duplicates:
   signals:
   - phash
@@ -10,8 +11,9 @@ low_information:
   rules:
   - blank
   - blurry
-  - static_silent
-  blank_min_fraction: 0.3
-  blurry_max_sharpness: 50.0
-  static_max_motion: 0.2
+  - still
+  blank_min_fraction: 0.7
+  blurry_max_sharpness: 0.0
+  static_max_motion: 0.0
+  still_max_motion: 0.0
   silent_min_ratio: 0.9

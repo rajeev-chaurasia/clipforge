@@ -58,22 +58,32 @@ def table() -> str:
             "|---|---|---|---|",
             f"| Duplicate detection | {pct(d['precision'])}{ci(d['precision_ci'])} |"
             f" {pct(d['recall'])}{ci(d['recall_ci'])} | {pct(d['f1'])} |",
-            f"| Low-information detection | {pct(lo['precision'])}{ci(lo['precision_ci'])} |"
-            f" {pct(lo['recall'])}{ci(lo['recall_ci'])} | {pct(lo['f1'])} |",
         ]
         names = {
-            "phash": "Perceptual hash only",
-            "clip": "CLIP only",
-            "phash+clip": "Hash or CLIP, tuned together",
+            "phash": "Duplicates, perceptual hash only",
+            "clip": "Duplicates, CLIP only",
+            "phash+clip": "Duplicates, hash or CLIP",
         }
         for k, v in s["eval"]["test_by_signal"].items():
             out.append(
                 f"| {names[k]} | {pct(v['precision'])} | {pct(v['recall'])} | {pct(v['f1'])} |"
             )
+        if "eval-2" in s:
+            w = s["eval-2"]["test"]
+            out.append(
+                f"| Low-information detection, on {w['n']} more held-out clips"
+                f" ({w['positives']} low-information) | {pct(w['precision'])} |"
+                f" {pct(w['recall'])} | {pct(w['f1'])} |"
+            )
+        out.append(
+            f"| Low-information detection, first version ({lo['tp'] + lo['fn']} low-information"
+            f" clips) | {pct(lo['precision'])} | {pct(lo['recall'])} | {pct(lo['f1'])} |"
+        )
         out.append("")
         out.append(
-            f"Decisions match the label on {pct(t['decision_accuracy'])} of held-out clips."
-            " Brackets are 95% Wilson intervals."
+            "Brackets are 95% Wilson intervals. The second low-information set over-samples"
+            " clips whose frame statistics look suspect, and weights each clip back to the full"
+            " candidate set."
         )
     if "planted" in s:
         p = s["planted"]

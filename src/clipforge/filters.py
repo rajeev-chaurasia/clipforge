@@ -74,6 +74,9 @@ def low_information(c: dict[str, Any], cfg: dict[str, Any]) -> list[str]:
         and c["silence_ratio"] >= cfg["silent_min_ratio"]
     ):
         reasons.append("static_silent")
+    # A still picture is still with or without a narrator over it.
+    if "still" in rules and c["motion"] <= cfg["still_max_motion"]:
+        reasons.append("still")
     return reasons
 
 

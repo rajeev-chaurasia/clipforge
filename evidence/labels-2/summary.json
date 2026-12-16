@@ -1,0 +1,22 @@
+{
+  "labels-2": {
+    "by": {
+      "labeling model": 300
+    },
+    "clips": 300,
+    "low_information": 26,
+    "population": {
+      "rest": 15166,
+      "suspect": 3542
+    },
+    "sets": {
+      "dev": 150,
+      "test": 150
+    },
+    "strata": {
+      "rest": 100,
+      "suspect": 200
+    }
+  },
+  "phase": "labels-2"
+}

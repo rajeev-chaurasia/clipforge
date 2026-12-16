@@ -46,6 +46,8 @@ RAW = (
     "ablations.json",
     "manifest.parquet",
     "filters.yaml",
+    "leftovers.txt",
+    "strata.json",
 )
 NEAR = 0.90  # cosine at which two kept clips count as near-duplicates for the split check
 
@@ -138,10 +140,15 @@ def embed(d: Path) -> dict[str, Any]:
     }
 
 
+def same_duplicates(d: Path) -> None:
+    """A run scored with earlier thresholds still speaks for the current duplicate filter."""
+    if config.load(d / "filters.yaml")["duplicates"] != config.load(config.FILTERS)["duplicates"]:
+        raise ValueError(f"{d} was scored with other duplicate thresholds")
+
+
 def planted(d: Path) -> dict[str, Any]:
+    same_duplicates(d)
     cfg = config.load(Path(d / "filters.yaml"))["duplicates"]
-    if (d / "filters.yaml").read_text() != config.FILTERS.read_text():
-        raise ValueError("planted copies were scored with other thresholds")
     rows = lines(d / "planted.jsonl")
     out: dict[str, Any] = {"copies": len(rows)}
     for name, signals in (("phash", ("phash",)), ("clip", ("clip",)), ("both", ("phash", "clip"))):
@@ -172,8 +179,7 @@ def labels(d: Path) -> dict[str, Any]:
 
 
 def eval_(d: Path) -> dict[str, Any]:
-    if (d / "filters.yaml").read_text() != config.FILTERS.read_text():
-        raise ValueError("these rows were scored with other thresholds")
+    same_duplicates(d)
     cfg = config.load(d / "filters.yaml")
     rows = lines(d / "labeled.jsonl")
     for r in rows:
@@ -225,6 +231,44 @@ def manifest(d: Path) -> dict[str, Any]:
     }
 
 
+def labels2(d: Path) -> dict[str, Any]:
+    from clipforge.lowinfo import suspect
+
+    rows, sample = lines(d / "labels.jsonl"), lines(d / "sample.jsonl")
+    if sorted(r["clip_id"] for r in rows) != sorted(r["clip_id"] for r in sample):
+        raise ValueError("not every sampled clip has a label")
+    first = {r["clip_id"] for r in lines(Path("evidence/labels/sample.jsonl"))}
+    if first & {r["clip_id"] for r in rows}:
+        raise ValueError("the second label set reuses clips from the first")
+    strata = load(d / "strata.json")
+    clips = lines(Path("evidence/clips/clips.jsonl.gz"))
+    counts = Counter("suspect" if suspect(c, strata) else "rest" for c in clips)
+    if dict(counts) != strata["population"]:
+        raise ValueError("the strata do not follow from the clips")
+    return {
+        "clips": len(rows),
+        "by": dict(Counter(r["by"] for r in rows)),
+        "sets": dict(Counter(r["set"] for r in rows)),
+        "strata": dict(Counter(r["stratum"] for r in rows)),
+        "low_information": sum(r["label"] == "low_information" for r in rows),
+        "population": strata["population"],
+    }
+
+
+def eval2(d: Path) -> dict[str, Any]:
+    from clipforge.filters import low_information
+    from clipforge.lowinfo import wscores
+
+    if (d / "filters.yaml").read_text() != config.FILTERS.read_text():
+        raise ValueError("the second label set was scored with other thresholds")
+    cfg = config.load(d / "filters.yaml")["low_information"]
+    rows = lines(d / "labeled.jsonl")
+    for r in rows:
+        if low_information(r, cfg) != r["predicted"]:
+            raise ValueError(f"{r['clip_id']}: prediction does not follow from its measurements")
+    return {s: wscores([r for r in rows if r["set"] == s], cfg) for s in ("dev", "test")}
+
+
 def cloud(d: Path) -> dict[str, Any]:
     text = (d / "leftovers.txt").read_text().splitlines()
     left = [x for x in text if x.startswith("LEFT:")]
@@ -245,6 +289,8 @@ def summarize(d: Path) -> dict[str, Any]:
         "eval": eval_,
         "manifest": manifest,
         "cloud": cloud,
+        "labels-2": labels2,
+        "eval-2": eval2,
     }[phase]
     return {"phase": phase, phase: fn(d)}
 
