@@ -8,7 +8,7 @@ Parquet manifest. A review console shows every decision and collects labels.
 
 ![The dataset after filtering](docs/screenshots/dataset.png)
 
-| Every candidate clip and its decision | Same footage, grouped, best clip kept |
+| The kept clips | Same footage, grouped, best clip kept |
 |---|---|
 | ![Clips](docs/screenshots/clips.png) | ![Duplicates](docs/screenshots/duplicates.png) |
 

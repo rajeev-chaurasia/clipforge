@@ -18,11 +18,13 @@ async function shot(name) {
 }
 
 await page.goto(`${BASE}/?view=overview`);
-await page.getByText("Candidate clips").waitFor();
+await page.getByText("Candidate clips", { exact: true }).waitFor();
 await shot("dataset");
 
 await page.goto(`${BASE}/?view=clips`);
+await page.getByRole("button", { name: "Kept", exact: true }).click();
 await page.getByText("Show more").waitFor();
+await page.waitForTimeout(1200);
 await shot("clips");
 
 // A kept clip whose duplicate group has several members, opened in the drawer.
@@ -36,7 +38,7 @@ await page.locator("video").first().evaluate((v) => { v.pause(); v.currentTime =
 await shot("duplicates");
 
 await page.goto(`${BASE}/?view=clips`);
-await page.getByRole("button", { name: "Low information" }).click();
+await page.getByRole("button", { name: "Low information", exact: true }).click();
 await page.waitForTimeout(1200);
 await shot("low-information");
 

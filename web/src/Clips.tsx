@@ -41,7 +41,7 @@ function Detail({ id, close }: { id: string; close: () => void }) {
         </div>
         {c.reasons.length > 0 && <p className="mt-4 text-sm text-rose-300">{c.reasons.map((r) => REASONS[r] ?? r).join(", ")}</p>}
         <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
-          {facts.map(([k, v]) => (<div key={k} className="flex justify-between border-b border-zinc-800 py-1.5"><dt className="text-zinc-400">{k}</dt><dd>{v}</dd></div>))}
+          {facts.map(([k, v]) => (<div key={k} className="flex justify-between border-b border-zinc-800 py-1.5"><dt className="shrink-0 pr-4 text-zinc-400">{k}</dt><dd className="text-right">{v}</dd></div>))}
         </dl>
         {c.group.length > 0 && (
           <>
