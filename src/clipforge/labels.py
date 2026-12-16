@@ -28,9 +28,13 @@ N, DEV, NEIGHBOURS = 300, 100, 5
 
 
 def choose(clips: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    ranked = sorted(clips, key=lambda c: hashlib.sha256(f"label:{c['clip_id']}".encode()).hexdigest())
-    return [{"clip_id": c["clip_id"], "set": "dev" if i < DEV else "test"}
-            for i, c in enumerate(ranked[:N])]
+    ranked = sorted(
+        clips, key=lambda c: hashlib.sha256(f"label:{c['clip_id']}".encode()).hexdigest()
+    )
+    return [
+        {"clip_id": c["clip_id"], "set": "dev" if i < DEV else "test"}
+        for i, c in enumerate(ranked[:N])
+    ]
 
 
 def neighbours(i: int, emb: Any, ph: Any) -> list[dict[str, Any]]:
@@ -43,8 +47,10 @@ def neighbours(i: int, emb: Any, ph: Any) -> list[dict[str, Any]]:
         out[int(j)] = {"by": ["clip"]}
     for j in np.argsort(dist, kind="stable")[:NEIGHBOURS]:
         out.setdefault(int(j), {"by": []})["by"].append("phash")
-    return [{"index": j, "cosine": round(float(cos[j]), 4), "phash_distance": int(dist[j]), **v}
-            for j, v in out.items()]
+    return [
+        {"index": j, "cosine": round(float(cos[j]), 4), "phash_distance": int(dist[j]), **v}
+        for j, v in out.items()
+    ]
 
 
 def build(run: Path) -> dict[str, Any]:
@@ -55,8 +61,9 @@ def build(run: Path) -> dict[str, Any]:
     rows = []
     for c in chosen:
         near = neighbours(index[c["clip_id"]], emb, ph)
-        rows.append({**c, "neighbours": [{"clip_id": clips[n.pop("index")]["clip_id"], **n}
-                                          for n in near]})
+        rows.append(
+            {**c, "neighbours": [{"clip_id": clips[n.pop("index")]["clip_id"], **n} for n in near]}
+        )
     LABELS.mkdir(parents=True, exist_ok=True)
     write_jsonl(LABELS / "sample.jsonl", rows)
     return {"chosen": len(rows), "to_preview": len(preview_ids(rows))}

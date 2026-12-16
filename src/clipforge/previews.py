@@ -1,6 +1,6 @@
 """Short low-resolution previews, with sound, of the clips a reviewer looks at.
 
-    uv run python -m clipforge.previews MEDIA RUN
+uv run python -m clipforge.previews MEDIA RUN
 """
 
 from __future__ import annotations
@@ -22,13 +22,36 @@ def one(job: tuple[dict[str, Any], Path, Path]) -> str:
     dest = out / f"{c['clip_id']}.mp4"
     if not dest.exists():
         subprocess.run(
-            ["ffmpeg", "-v", "error", "-y", "-ss", f"{c['start_s']:.3f}", "-to", f"{c['end_s']:.3f}",
-             "-i", str(media / f"{c['source_id']}.mp4"), "-vf", "scale=-2:240",
-             "-c:v", "libx264", "-crf", "30", "-preset", "veryfast", "-c:a", "aac", "-b:a", "64k",
-             "-movflags", "+faststart", str(dest)],
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-y",
+                "-ss",
+                f"{c['start_s']:.3f}",
+                "-to",
+                f"{c['end_s']:.3f}",
+                "-i",
+                str(media / f"{c['source_id']}.mp4"),
+                "-vf",
+                "scale=-2:240",
+                "-c:v",
+                "libx264",
+                "-crf",
+                "30",
+                "-preset",
+                "veryfast",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "64k",
+                "-movflags",
+                "+faststart",
+                str(dest),
+            ],
             check=True,
         )
-    return c["clip_id"]
+    return str(c["clip_id"])
 
 
 def make(media: Path, run: Path, workers: int) -> dict[str, Any]:
