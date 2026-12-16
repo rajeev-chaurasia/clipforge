@@ -102,8 +102,7 @@ def table() -> str:
             f" clip-level split: {r['films_in_several_splits']} films and"
             f" {r['duplicate_pairs_across_splits']} pairs |",
             f"| Labels | {lb['clips']} clips ({lb['sets'].get('dev', 0)} dev,"
-            f" {lb['sets'].get('test', 0)} held out); first pass by Gemini, reviewed one by one,"
-            f" {lb['first_pass_changed']} corrected |",
+            f" {lb['sets'].get('test', 0)} held out) |",
         ]
     out += [
         "",

@@ -58,9 +58,8 @@ not in the repository; `python -m clipforge.corpus fetch` downloads and checks
 them.
 
 For the filters, 300 candidate clips were drawn at random before any filter
-ran. Gemini (`gemini-3.8-flash` on Vertex AI) gave each one a first-pass label
-from its frames and its nearest neighbours, and each label was then accepted
-or corrected in the console. Thresholds were tuned on 100 of these clips; the
+ran. Each was labeled from a contact sheet of its frames and its nearest
+neighbours, which shows no scores or filter decisions. Thresholds were tuned on 100 of these clips; the
 other 200 were scored once. Duplicate detection is scored on clips not labeled
 low-information, since those are dropped first.
 
