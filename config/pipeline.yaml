@@ -1,0 +1,19 @@
+# Settings for turning sources into candidate clips. Fixed before the full run.
+analysis:
+  fps: 6            # frames per second read for cuts and per-frame statistics
+  width: 160        # analysis frames are scaled to this width
+scenes:
+  hard_cut: 0.45    # histogram distance that is always a cut
+  soft_cut: 0.22    # a smaller jump is a cut when it stands out from its neighbours
+  contrast: 3.0     # how far it must stand out: times the local median
+  window: 12        # neighbours on each side for that median
+clips:
+  min_seconds: 3.0  # shorter shots are dropped: too brief to train on
+  max_seconds: 12.0 # longer scenes are cut into equal windows no longer than this
+sampling:
+  fractions: [0.15, 0.5, 0.85]
+  short_side: 224
+audio:
+  rate: 16000
+  window_ms: 50
+  silence_dbfs: -45.0
