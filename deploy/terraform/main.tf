@@ -1,6 +1,6 @@
-# One spot GPU machine for the corpus run: it downloads the films, runs ingestion
-# on its 8 vCPUs and CLIP on its L4, and is deleted afterwards. The machine
-# deletes itself if preempted and after 8 hours at most, so it cannot be left
+# One GPU machine for the corpus run: it downloads the films, runs ingestion on
+# its 8 vCPUs and CLIP on its L4, and is deleted afterwards. It deletes itself
+# after 8 hours at most (or when preempted, if spot), so it cannot be left
 # running. Every resource carries the clipforge label, which
 # script/gcp_leftovers.sh checks after destroy.
 terraform {
@@ -21,6 +21,13 @@ variable "zone" {
 }
 
 variable "ssh_public_key" { type = string }
+
+# Spot is cheaper but can be taken back mid-run; the corpus run that is
+# published used an on-demand machine after a spot one was preempted.
+variable "spot" {
+  type    = bool
+  default = false
+}
 
 provider "google" {
   project = var.project
@@ -49,8 +56,8 @@ resource "google_compute_instance" "gpu" {
   }
 
   scheduling {
-    provisioning_model          = "SPOT"
-    preemptible                 = true
+    provisioning_model          = var.spot ? "SPOT" : "STANDARD"
+    preemptible                 = var.spot
     automatic_restart           = false
     on_host_maintenance         = "TERMINATE"
     instance_termination_action = "DELETE"
